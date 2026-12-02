@@ -203,6 +203,13 @@ Core provides the shared pieces in `Orchestra\Core\Ui`:
   on change and hides the form's button, which is there for use without JavaScript, since 0.20). Rows of a `data-orchestra-sortable` container are moved with
   the up and down buttons of `Html::moveButtons()` (since 0.19; drag and drop until 0.18, which
   was fiddly on phones and in long lists). Everything else also works without JavaScript.
+  Confirmations (`data-orchestra-confirm`, `data-orchestra-move-confirm`) ask in a `<dialog>` of
+  the page since 0.21, whose confirm button repeats the label of the button that submitted (e.g.
+  "Accept"); clicks in its first 300 ms are ignored, so a double tap cannot confirm. Until 0.20
+  they used `window.confirm()`, which browsers can suppress ("prevent this page from creating
+  additional dialogs", some in-app browsers): it then returns false at once and the form was
+  silently never sent, e.g. a member's "Accept". `window.confirm()` remains only as the fallback
+  for browsers without `<dialog>`.
   Leaving a page with unsaved changes in an Orchestra form (one posting to `admin-post.php`) asks
   first, with the browser's own question (since 0.19); scripts that change a form without input
   events, like the seating editor, dispatch an `orchestra:change` event on it, and

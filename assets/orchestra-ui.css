@@ -561,6 +561,36 @@ a.orchestra-card:focus-visible {
     color: inherit;
 }
 
+/* The confirmation dialog of orchestra-ui.js, instead of the browser's own. */
+.orchestra-dialog {
+    /* Opaque, as the page shows through the surface color. */
+    background: linear-gradient(var(--orchestra-surface), var(--orchestra-surface)), Canvas;
+    border: 1px solid var(--orchestra-border);
+    border-radius: var(--orchestra-radius);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 25%);
+    color: CanvasText;
+    /* Centered, also where a theme resets the margins of dialogs. */
+    height: fit-content;
+    inset: 0;
+    margin: auto;
+    max-width: min(28rem, calc(100vw - 2rem));
+    padding: 1.25rem;
+    width: 100%;
+}
+
+.orchestra-dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+.orchestra-dialog__message {
+    margin: 0 0 1.25rem;
+    white-space: pre-line;
+}
+
+.orchestra-dialog .orchestra-actions {
+    justify-content: flex-end;
+}
+
 .orchestra-empty {
     border: 1px dashed var(--orchestra-border);
     border-radius: var(--orchestra-radius);

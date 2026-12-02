@@ -36,6 +36,12 @@ final class Assets
 
         \wp_enqueue_style(self::HANDLE, self::$baseUrl . 'orchestra-ui.css', [], self::$version);
         \wp_enqueue_script(self::HANDLE, self::$baseUrl . 'orchestra-ui.js', [], self::$version, ['in_footer' => true]);
+        // The buttons of the confirmation dialog; its confirm button usually repeats the label of
+        // the button that submitted.
+        \wp_localize_script(self::HANDLE, 'orchestraUi', [
+            'ok' => \__('OK', 'orchestra-core'),
+            'cancel' => \__('Cancel', 'orchestra-core'),
+        ]);
     }
 
     /**

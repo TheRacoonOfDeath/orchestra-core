@@ -312,6 +312,14 @@ msgstr ""
 msgid "Close"
 msgstr "Schließen"
 
+#: src/Ui/Assets.php:42
+msgid "OK"
+msgstr "OK"
+
+#: src/Ui/Assets.php:43
+msgid "Cancel"
+msgstr "Abbrechen"
+
 #: src/Ui/PageSetup.php:35
 msgid "Login"
 msgstr "Einloggen"

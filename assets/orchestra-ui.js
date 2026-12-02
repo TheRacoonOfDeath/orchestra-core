@@ -2,7 +2,8 @@
  * Orchestra UI behavior, shared by all Orchestra pages. Everything works without JavaScript as
  * well; the server checks every rule again.
  *
- * - data-orchestra-confirm="Message"            on a form: asks before submitting
+ * - data-orchestra-confirm="Message"            on a form: asks before submitting, in a dialog of
+ *   the page (since 0.21; window.confirm() before, which browsers can suppress)
  *   data-orchestra-confirm-field="status"        only ask if this field's value ...
  *   data-orchestra-confirm-unless="accepted"     ... is not this value
  * - data-orchestra-move-confirm="Message"       on a form with a <select multiple> or checkboxes:
@@ -10,7 +11,8 @@
  *   to 1
  * - data-orchestra-add-row="template-id"        on a button: appends the <template> content to
  *   the element named in data-orchestra-target; "__INDEX__" is replaced by a new number
- * - data-orchestra-confirm="Message"            on a submit button: asks before submitting with it
+ * - data-orchestra-confirm="Message"            on a submit button: asks before submitting with it;
+ *   in both cases the dialog's confirm button repeats the label of the button that submitted
  * - data-orchestra-remove-row                   on a button: removes the row (<tr> or
  *   [data-orchestra-row]) it is in
  * - data-orchestra-switch                       on a <select>: in the same row (<tr> or
@@ -113,17 +115,80 @@
         window.addEventListener('load', restore);
     }
 
-    document.addEventListener('submit', function (event) {
-        var form = event.target;
-        if (!(form instanceof HTMLFormElement)) {
-            return;
-        }
+    // Confirmations ----------------------------------------------------------------------------
 
-        var submitter = event.submitter;
+    // A dialog of the page, not window.confirm(): browsers can suppress their own dialogs ("prevent
+    // this page from creating additional dialogs", some in-app browsers), and confirm() then returns
+    // false at once, so the form was never sent.
+    var texts = window.orchestraUi || {};
+    var useDialog = typeof HTMLDialogElement === 'function'
+        && typeof HTMLDialogElement.prototype.showModal === 'function'
+        && typeof HTMLFormElement.prototype.requestSubmit === 'function';
+    // Clicks right after the dialog opens are ignored, so a double tap cannot confirm by accident.
+    var DIALOG_DELAY = 300;
+    var dialog = null;
+
+    function createDialog() {
+        dialog = document.createElement('dialog');
+        dialog.className = 'orchestra-dialog';
+        var message = document.createElement('p');
+        message.className = 'orchestra-dialog__message';
+        var actions = document.createElement('div');
+        actions.className = 'orchestra-actions';
+        var cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'orchestra-button';
+        cancel.value = 'cancel';
+        cancel.textContent = texts.cancel || 'Cancel';
+        var ok = document.createElement('button');
+        ok.type = 'button';
+        ok.className = 'orchestra-button orchestra-button--primary';
+        ok.value = 'ok';
+        actions.appendChild(cancel);
+        actions.appendChild(ok);
+        dialog.appendChild(message);
+        dialog.appendChild(actions);
+        actions.addEventListener('click', function (event) {
+            var button = event.target instanceof Element ? event.target.closest('button') : null;
+            if (button && Date.now() - dialog.openedAt >= DIALOG_DELAY) {
+                dialog.close(button.value);
+            }
+        });
+    }
+
+    // Asks in the dialog and resolves to true if confirmed; Escape cancels.
+    function ask(form, message, okLabel) {
+        if (!dialog) {
+            createDialog();
+        }
+        // Inside .orchestra, so the dialog gets the Orchestra styles and accent color.
+        var container = form.closest('.orchestra');
+        if (!container) {
+            container = document.createElement('div');
+            container.className = 'orchestra';
+            document.body.appendChild(container);
+        }
+        container.appendChild(dialog);
+        dialog.querySelector('.orchestra-dialog__message').textContent = message;
+        dialog.querySelector('button[value="ok"]').textContent = okLabel || texts.ok || 'OK';
+        dialog.returnValue = '';
+        dialog.openedAt = Date.now();
+        dialog.showModal();
+        dialog.querySelector('button[value="cancel"]').focus();
+
+        return new Promise(function (resolve) {
+            dialog.addEventListener('close', function () {
+                resolve(dialog.returnValue === 'ok');
+            }, { once: true });
+        });
+    }
+
+    // The questions of this submit, in order. A confirmed move question sets the field "move".
+    function questions(form, submitter) {
+        var list = [];
         var buttonMessage = submitter ? submitter.getAttribute('data-orchestra-confirm') : null;
-        if (buttonMessage && !window.confirm(buttonMessage)) {
-            event.preventDefault();
-            return;
+        if (buttonMessage) {
+            list.push({ message: buttonMessage });
         }
 
         var message = form.getAttribute('data-orchestra-confirm');
@@ -131,9 +196,8 @@
             var fieldName = form.getAttribute('data-orchestra-confirm-field');
             var field = fieldName ? form.elements.namedItem(fieldName) : null;
             var skip = field && field.value === form.getAttribute('data-orchestra-confirm-unless');
-            if (!skip && !window.confirm(message)) {
-                event.preventDefault();
-                return;
+            if (!skip) {
+                list.push({ message: message });
             }
         }
 
@@ -144,16 +208,73 @@
                 return option.hasAttribute('data-current');
             })) || form.querySelector('input[type="checkbox"][data-current]:checked') !== null;
             if (moving) {
-                if (!window.confirm(moveMessage)) {
+                list.push({ message: moveMessage, move: true });
+            }
+        }
+
+        return list;
+    }
+
+    function confirmMove(form) {
+        var move = form.elements.namedItem('move');
+        if (move) {
+            move.value = '1';
+        }
+    }
+
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!(form instanceof HTMLFormElement)) {
+            return;
+        }
+        // Sent again after every question was confirmed.
+        if (form.orchestraConfirmed) {
+            form.orchestraConfirmed = false;
+            return;
+        }
+
+        var submitter = event.submitter || null;
+        var list = questions(form, submitter);
+        if (list.length === 0) {
+            return;
+        }
+
+        if (!useDialog) {
+            for (var i = 0; i < list.length; i++) {
+                if (!window.confirm(list[i].message)) {
                     event.preventDefault();
                     return;
                 }
-                var move = form.elements.namedItem('move');
-                if (move) {
-                    move.value = '1';
+                if (list[i].move) {
+                    confirmMove(form);
                 }
             }
+            return;
         }
+
+        // The later submit listeners skip this prevented submit and handle the confirmed one.
+        event.preventDefault();
+        // The confirm button repeats the label of the button that submitted (e.g. "Accept").
+        var okLabel = !submitter ? ''
+            : (submitter instanceof HTMLInputElement ? submitter.value : submitter.textContent).trim();
+        var next = function (index) {
+            if (index === list.length) {
+                form.orchestraConfirmed = true;
+                // With the submitter, so its name and value (e.g. response=accepted) are sent.
+                form.requestSubmit(submitter);
+                return;
+            }
+            ask(form, list[index].message, okLabel).then(function (confirmed) {
+                if (!confirmed) {
+                    return;
+                }
+                if (list[index].move) {
+                    confirmMove(form);
+                }
+                next(index + 1);
+            });
+        };
+        next(0);
     });
 
     // Registered after the confirmations, so a cancelled submit is not remembered.

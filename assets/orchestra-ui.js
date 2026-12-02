@@ -16,6 +16,9 @@
  * - data-orchestra-switch                       on a <select>: in the same row (<tr> or
  *   [data-orchestra-row]), elements with data-orchestra-show-for="value1 value2" are only shown
  *   while one of these values is selected; also in rows added with data-orchestra-add-row
+ * - data-orchestra-autosubmit                   on a <select> (since 0.20): submits its form as soon as
+ *   another option is chosen and hides the form's submit buttons, which are only needed without
+ *   JavaScript
  * - data-orchestra-sortable                     on a container (e.g. <tbody>): its children move one
  *   place up or down with their buttons [data-orchestra-move="up"] and [data-orchestra-move="down"]
  *   (Html::moveButtons(), since 0.19; drag and drop until 0.18). The order is submitted through
@@ -196,6 +199,23 @@
         }
     });
     applySwitches(document);
+
+    // Selects that submit their form on change: the form's buttons are only needed without JavaScript.
+    document.querySelectorAll('select[data-orchestra-autosubmit]').forEach(function (select) {
+        if (select.form) {
+            // Not the hidden attribute: the buttons' own display rule would override it.
+            select.form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (button) {
+                button.style.display = 'none';
+            });
+        }
+    });
+
+    document.addEventListener('change', function (event) {
+        var select = event.target;
+        if (select instanceof HTMLSelectElement && select.hasAttribute('data-orchestra-autosubmit') && select.form) {
+            select.form.requestSubmit();
+        }
+    });
 
     document.addEventListener('click', function (event) {
         var remove = event.target instanceof Element ? event.target.closest('[data-orchestra-remove-row]') : null;

@@ -199,7 +199,8 @@ Core provides the shared pieces in `Orchestra\Core\Ui`:
   `assets/orchestra-ui.js` is chosen with `data-orchestra-*` attributes, listed at the top of the
   script (e.g. `data-orchestra-switch` and `data-orchestra-show-for` show the parts of a row that
   belong to the selected option, since 0.14; `data-orchestra-copy` on a hidden button copies a
-  field to the clipboard, since 0.16). Rows of a `data-orchestra-sortable` container are moved with
+  field to the clipboard, since 0.16; `data-orchestra-autosubmit` on a `<select>` submits its form
+  on change and hides the form's button, which is there for use without JavaScript, since 0.20). Rows of a `data-orchestra-sortable` container are moved with
   the up and down buttons of `Html::moveButtons()` (since 0.19; drag and drop until 0.18, which
   was fiddly on phones and in long lists). Everything else also works without JavaScript.
   Leaving a page with unsaved changes in an Orchestra form (one posting to `admin-post.php`) asks

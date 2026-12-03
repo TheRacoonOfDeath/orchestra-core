@@ -197,6 +197,15 @@ An ordered list of pieces (see Program Entry).
 
 The project fields the project asks its participants (see Project Field).
 
+### Fee (optional)
+
+- Normal amount (euros)
+- Discounted amount (optional, less than the normal amount)
+- Discount field (optional): a checkbox of the member profile; members who ticked it owe the
+  discounted amount. Without one, members choose which amount they pay.
+- Bank details: recipient, IBAN and purpose of the transfer. Empty parts are taken from the
+  orchestra's default bank details.
+
 ## Lifecycle
 
 Draft
@@ -233,6 +242,11 @@ Organizers can delete a project that was never opened for participation (a draft
 participation records), e.g. one created by mistake; administrators can delete every project.
 Deleting is permanent and removes the project's program, participation, assignments, answers and
 seating.
+
+### Fee
+
+Everyone who can see the project sees the amounts. Members who accepted also see what they owe,
+the bank details, and mark the fee as paid (see Participation).
 
 ### Registration deadline
 
@@ -294,6 +308,20 @@ some of the concerts. They can change it later, as long as the project is open f
 Organizers can add a note to every participation. Both are visible to organizers only (the member
 also sees their own comment, never the note); conductors see neither. Both are removed when the
 member's account is deleted.
+
+### Payment of the fee
+
+If the project has a fee, an accepted participation records its payment, from Open for
+Participation on (also after the project is completed, for late payments):
+
+- **Marked as paid**: the member says they transferred the fee, with the amount they owe (decided by
+  the discount field, or chosen by the member). The amount variant is kept from then on, also if the
+  profile changes.
+- **Verified**: an organizer found the payment. Members take back their mark only until it is
+  verified; organizers change both at any time.
+
+Only the member and the organizers see the payment; conductors do not. Payments are kept as proof
+of payment and anonymized with the participation when the account is deleted.
 
 ---
 
@@ -675,6 +703,7 @@ Owns:
 - Projects
 - Participation
 - Project Fields and their answers
+- Project Fees and their payments
 - Programs
 - Assignments
 - Assignment History

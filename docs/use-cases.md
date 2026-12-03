@@ -61,6 +61,9 @@ Administrators may perform all actions available to other actors.
 | UC-026 | Answer Project Questions | Member |
 | UC-027 | Remind Undecided Members | System |
 | UC-028 | Delete Project | Organizer, Administrator |
+| UC-029 | Set Project Fee | Organizer |
+| UC-030 | Pay Project Fee | Member |
+| UC-031 | Verify Payments | Organizer |
 
 ---
 
@@ -1011,3 +1014,109 @@ Organizer, Administrator
 ## Postconditions
 
 - The project no longer exists, also not in the assignment history.
+
+---
+
+# UC-029 Set Project Fee
+
+## Goal
+
+Collect a fee from the participants of a project, with a discount for those who need it.
+
+## Primary Actor
+
+Organizer
+
+## Flow
+
+1. Optionally, organizer sets the default bank details ("Bank details" on the project list):
+   recipient, IBAN and purpose.
+2. Organizer opens the project form (UC-009) and enters the normal fee and optionally a discounted
+   fee.
+3. Organizer chooses the checkbox profile field that gives the discount (e.g. "Financial support"),
+   or lets the members choose.
+4. Organizer optionally enters bank details for this project; empty fields use the defaults.
+5. System checks the amounts and the IBAN and stores the fee.
+
+## Alternative Flows
+
+### 5a. Invalid amount or IBAN
+
+1. System saves nothing of the fee and names the problem.
+
+## Postconditions
+
+- Everyone who sees the project sees the fee.
+
+---
+
+# UC-030 Pay Project Fee
+
+## Goal
+
+Tell the organizers that the fee has been transferred.
+
+## Primary Actor
+
+Member
+
+## Preconditions
+
+- Project has a fee and is not a draft.
+- Participation status is Accepted.
+
+## Flow
+
+1. User opens "Fee" on the project card (collapsed by default) or on the project page.
+2. System shows the amount owed and the bank details.
+3. User transfers the fee and selects "I have paid" (choosing the amount, if no profile field decides
+   it).
+4. System marks the fee as paid.
+
+## Alternative Flows
+
+### 4a. User made a mistake
+
+1. As long as no organizer verified the payment, the user selects "Not paid yet".
+
+## Postconditions
+
+- Organizers see the mark on the participation overview.
+
+---
+
+# UC-031 Verify Payments
+
+## Goal
+
+Confirm the payments found on the orchestra's account.
+
+## Primary Actor
+
+Organizer
+
+## Preconditions
+
+- Project has a fee.
+
+## Flow
+
+1. Organizer opens the participation overview (UC-016); the accepted participants show the fee they
+   owe and whether they marked it as paid.
+2. Organizer selects "Verify" for a payment found on the account.
+3. System records the verification.
+
+## Alternative Flows
+
+### 2a. Payment marked by an organizer
+
+1. Organizer selects "Mark as paid" for a participant who paid without marking it, then verifies it.
+
+### 2b. Correction
+
+1. Organizer takes back the verification or the mark.
+
+## Postconditions
+
+- The member sees that the payment is verified and can no longer take back the mark.
+- The participants export lists the fee and the payments.

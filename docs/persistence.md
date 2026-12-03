@@ -32,6 +32,9 @@
 | Registration deadline and its reminders | orchestra-projects | post meta of `orchestra_project` |
 | Project fields (central list; the fields of each project) | orchestra-projects | option `orchestra_projects_fields`; post meta |
 | Answers to project fields | orchestra-projects | table `orchestra_projects_answers` |
+| Project fees (amounts, discount field, bank details) | orchestra-projects | post meta of `orchestra_project` |
+| Default bank details of the project fees | orchestra-projects | option `orchestra_projects_bank_details` |
+| Payments of project fees (variant, marked as paid, verified) | orchestra-projects | columns of `orchestra_projects_participation` |
 | Whether a member receives automatic emails | orchestra-members | user meta `orchestra_members_no_automatic_emails` |
 | Texts of the automatic emails | orchestra-email | option `orchestra_email_automatic_templates` |
 | Communication groups | orchestra-members, orchestra-projects | not stored, computed on demand |

@@ -64,6 +64,7 @@ Administrators may perform all actions available to other actors.
 | UC-029 | Set Project Fee | Organizer |
 | UC-030 | Pay Project Fee | Member |
 | UC-031 | Verify Payments | Organizer |
+| UC-032 | Delete Member Or Request Deletion | Organizer, Administrator |
 
 ---
 
@@ -1120,3 +1121,51 @@ Organizer
 
 - The member sees that the payment is verified and can no longer take back the mark.
 - The participants export lists the fee and the payments.
+
+---
+
+# UC-032 Delete Member Or Request Deletion
+
+## Goal
+
+Remove an account that was added by mistake, or that a former member asked to be deleted.
+
+## Primary Actor
+
+Organizer, Administrator
+
+## Preconditions
+
+- The account has an Orchestra role and is not an administrator.
+- Nobody deletes their own account.
+
+## Flow
+
+1. Organizer opens the member.
+2. The member has only the role Member and no history (no answered participation, payment or
+   assignment; pending participation records do not count), so the system offers "Delete account".
+3. System asks for confirmation and says that it cannot be undone.
+4. System deletes the account; every plugin deletes or anonymizes its data.
+5. System shows the member list.
+
+## Alternative Flows
+
+### 2a. Member with history, or another role
+
+1. System shows why the account has history and offers "Request deletion" with an optional reason.
+2. Organizer requests the deletion. The status of the member does not change.
+3. System emails the administrators and shows them a notice in wp-admin; the member list marks the
+   account "Deletion requested".
+4. Organizer can withdraw the request.
+
+### 2b. Administrator decides
+
+1. Administrator opens the member with the request: who asked, when and why.
+2. Administrator confirms ("Delete account", continue with step 3) or rejects the request.
+3. Accounts with another role on the website are deleted under Users instead, where their content
+   can be given to someone else.
+
+## Postconditions
+
+- The account no longer exists. Decisions, payments and assignments remain as "Former member";
+  pending participation records, comments, notes, answers, seats and the profile are deleted.

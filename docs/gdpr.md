@@ -68,6 +68,7 @@ Legal bases used below:
 - **(f)** Art. 6(1)(f): legitimate interest of the orchestra in organising itself and in its
   history (who played which part).
 - **(a)/9(2)(a)** consent, given by entering optional profile data, withdrawn by deleting it.
+- **(c)** Art. 6(1)(c): legal obligation, e.g. answering a request for erasure (Art. 17).
 
 ### orchestra-core
 
@@ -90,12 +91,13 @@ banner is needed for the Orchestra plugins.
 | Birth date (since orchestra-members 0.22) | Planning projects (e.g. age for funding or insurance) | (a) | The member, organizers, administrators | Deleted when set inactive, when the Orchestra role is removed, by the eraser |
 | Active status | Blocking former members | (f) | Organizers, administrators | Until the account is deleted |
 | No automatic emails (opt-out) | Respecting the choice | (b) | The member | Until the account is deleted |
+| Deletion request (since 0.24: who asked, when, optional reason) | Deciding on the deletion | (c) for erasure requests, otherwise (f) | Organizers, administrators | Until withdrawn, rejected or the account is deleted; kept by the eraser |
 
 ### orchestra-projects
 
 | Data | Purpose | Basis | Who sees it | Kept |
 |------|---------|-------|-------------|------|
-| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers | History; anonymized when the account is deleted |
+| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers | History; anonymized when the account is deleted (pending records without payment are deleted, since orchestra-projects 0.47) |
 | Member comment, organizer note | Planning | (b) | Organizers (the member: own comment) | Deleted by the eraser and with the account |
 | Answers to project fields (questions of a project, e.g. arrival) | Planning | (b) | The member, organizers | Deleted by the eraser, with the account, with the field and with the project |
 | Payment of the project fee (amount variant, marked as paid, verified; the variant can follow a profile field such as financial support) | Collecting fees, proof of payment | (b) | The member, organizers | Proof of payment, kept by the eraser; anonymized when the account is deleted |
@@ -137,7 +139,10 @@ every member, so they should not contain names of people.
 | Withdrawing consent (Art. 7(3)) | Deleting the profile values; turning off automatic emails. |
 
 A former member who asks for erasure: run the eraser, then delete the WordPress account (Users),
-attributing nothing to another user.
+attributing nothing to another user. Since orchestra-members 0.24, organizers usually receive such
+requests: they request the deletion on the member's page (with the reason, e.g. "asked for
+erasure"), and an administrator confirms it there, which deletes the account the same way. Accounts
+without history (e.g. added by mistake) are deleted by organizers themselves (UC-032).
 
 ---
 

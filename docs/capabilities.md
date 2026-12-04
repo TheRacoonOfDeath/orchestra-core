@@ -173,6 +173,9 @@ Capabilities marked *meta* are checked with an object ID.
 | `orchestra_members_member_create` (add users as members; only administrators choose another role) | | ✓ | ✓ | |
 | `orchestra_members_email_send` (email the global groups) | | ✓ | ✓ | |
 | `orchestra_members_email_member` (email a single member from their profile) | | | ✓ | |
+| `orchestra_members_member_delete` (delete members without history, e.g. added by mistake) | | | ✓ | |
+| `orchestra_members_member_delete_request` (request the deletion of an account) | | | ✓ | |
+| `orchestra_members_member_delete_any` (confirm or reject requests, delete any orchestra account) | | | | |
 | `orchestra_members_fields_manage` (choose the profile fields) | | | | |
 
 Conductors and organizers add people with the role Member (`orchestra_members_member_create`).
@@ -180,6 +183,11 @@ Choosing another role requires the WordPress capability `promote_users` (adminis
 
 Profiles contain sensitive personal data (e.g. dietary restrictions, financial support), so only
 organizers and administrators may read other members' profiles.
+
+Deleting an account is permanent and anonymizes its history (since orchestra-members 0.24, UC-032).
+Organizers delete only accounts with the single role Member and without history; for all others
+they request the deletion and an administrator decides. These are Orchestra capabilities, not
+WordPress's `delete_users`, so organizers get no access to the Users screen.
 
 ### orchestra-library
 

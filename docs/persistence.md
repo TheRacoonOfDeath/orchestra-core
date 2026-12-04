@@ -117,6 +117,10 @@ add_filter('orchestra_library_piece_delete_blockers', function (array $blockers,
 }, 10, 2);
 ```
 
+orchestra-members asks the same way before an organizer deletes a member
+(`orchestra_members_member_delete_blockers`, since 0.24): blockers there mean the member has
+history, which only an administrator may anonymize by deleting the account.
+
 ---
 
 ## Personal Data

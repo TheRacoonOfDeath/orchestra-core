@@ -116,6 +116,12 @@ Accounts are created by administrators, conductors and organizers. Conductors an
 people with the role Member; only administrators choose another role. WordPress sends the new
 member a link to set a password. There is no self-registration.
 
+Deleting an account is permanent (since orchestra-members 0.24, UC-032). Organizers delete accounts
+with only the role Member that have no history: no answered participation, payment or assignment
+(pending participation records do not count). For every other account they request the deletion,
+and an administrator confirms or rejects it. Members who leave are normally set inactive; deleting
+is for mistakes and for former members who ask for erasure.
+
 ## Lifecycle
 
 Active
@@ -153,7 +159,8 @@ Profile data is personal data under the GDPR.
 - Other members only see names.
 - Personal data can be exported and erased with the WordPress privacy tools. Erasing deletes
   everything that is not history (profile, comments and notes, answers to project fields, seats,
-  references in the email log); deleting the account then anonymizes the history. See [gdpr.md](gdpr.md).
+  references in the email log); deleting the account then anonymizes the history and deletes pending
+  participation records. See [gdpr.md](gdpr.md).
 
 ---
 

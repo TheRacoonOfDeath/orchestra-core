@@ -148,13 +148,11 @@ Responsibilities:
 
 - the seating plan of each project: a grid of seats, who sits where, and whether organizers are
   seated; the voices of every piece of the program can be shown on it
-- the master seating: the standing seating of all active members and organizers, which projects
-  can take over
 
 It adds a "Seating" tab to the project page with the tab filters of orchestra-projects 0.14
 (`orchestra_projects_tabs`, `orchestra_projects_tab_content`), and reads participation, program
-and assignments through `ProjectsService`. Its shortcode `[orchestra_seating]` shows the master
-seating to conductors and organizers. See the
+and assignments through `ProjectsService`. It has no area of its own (the master seating and its
+shortcode `[orchestra_seating]` were removed in orchestra-seating 0.16). See the
 [orchestra-seating documentation](https://github.com/TheRacoonOfDeath/orchestra-seating/blob/main/docs/seating.md).
 
 ---
@@ -174,7 +172,6 @@ through shortcodes on normal pages ([development guidelines](development-guideli
 | `[orchestra_library]` | orchestra-library | library and downloads; piece editor for conductors, organizers and librarians |
 | `[orchestra_members]` | orchestra-members | member list; profiles and status for organizers |
 | `[orchestra_profile]` | orchestra-members | the user's own profile and password |
-| `[orchestra_seating]` | orchestra-seating | the master seating, for conductors and organizers |
 
 The Orchestra pages are different for every logged-in user. They do not mark themselves as
 uncacheable: page caches must skip logged-in users, which the common caching plugins do by default.

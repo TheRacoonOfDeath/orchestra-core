@@ -245,7 +245,7 @@ Who may email a group is decided by the plugin that registers it (see the capabi
 | Capability | Member | Conductor | Organizer | Librarian |
 |-----------|:------:|:---------:|:---------:|:---------:|
 | `orchestra_seating_plan_read` (see the seating once it is arranged) | ✓ | ✓ | ✓ | ✓ |
-| `orchestra_seating_plan_manage` (arrange the seating of every project and the master seating, download it as PDF) | | ✓ | ✓ | |
+| `orchestra_seating_plan_manage` (arrange the seating of every project, download it as PDF) | | ✓ | ✓ | |
 
 The seating of completed projects cannot be changed.
 

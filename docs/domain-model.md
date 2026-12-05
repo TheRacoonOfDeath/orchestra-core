@@ -651,10 +651,6 @@ seating itself does not depend on a piece.
   change (first shown: the first piece).
 - Conductors and organizers can change a person's voice in the seating; this changes the person's
   assignment in the project, with the rules of assignments.
-- There is one master seating of all active members and organizers, arranged by conductors and
-  organizers. A project can take it over: participants keep their row, every row is closed up to
-  the left, empty rows and columns are removed, and people not in the master seating are not
-  seated.
 - Conductors and organizers arrange the seating; members see it once it has been arranged.
 - The seating of completed projects cannot be changed.
 - People who no longer take part (declined, inactive, deleted) leave the seating.

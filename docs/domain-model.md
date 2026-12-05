@@ -277,7 +277,7 @@ Every member has at most one participation record per project.
 ## Creation
 
 When a project is opened for participation, every active member who may play
-(members and organizers) receives a participation record with status Open.
+(members, librarians and organizers) receives a participation record with status Open.
 Members who are created or reactivated while a project is open receive one as well.
 
 ## Status
@@ -641,7 +641,7 @@ seating itself does not depend on a piece.
 ## Business Rules
 
 - Every project has at most one seating plan.
-- Seated are the accepted participants who are active members or organizers. Conductors are never
+- Seated are the accepted participants who are active members, librarians or organizers. Conductors are never
   seated. Organizers are seated by default; this can be switched off per project.
 - A new plan has a seat for everyone. Rows and columns can be inserted and deleted anywhere;
   people on a deleted row or column are no longer seated. The grid never grows by itself.
@@ -653,6 +653,9 @@ seating itself does not depend on a piece.
   assignment in the project, with the rules of assignments.
 - Conductors and organizers arrange the seating; members see it once it has been arranged.
 - The seating of completed projects cannot be changed.
+- The seating of another project can be taken over (except completed projects that ended more
+  than a year ago): the people in both projects keep their places relative to each other and get
+  their voices from it in the pieces both programs share; everyone else is not seated.
 - People who no longer take part (declined, inactive, deleted) leave the seating.
 
 ---

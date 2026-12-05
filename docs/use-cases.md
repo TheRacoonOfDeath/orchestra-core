@@ -768,7 +768,7 @@ Administrator, Organizer, Conductor
 ## Flow
 
 1. User adds a person with name and email address.
-2. An administrator selects the role (Member, Conductor or Organizer); for organizers and
+2. An administrator selects the role (Member, Conductor, Organizer or Librarian); for organizers and
    conductors the role is always Member.
 3. System creates the WordPress user and sends the person a link to set a password.
 
@@ -776,7 +776,7 @@ Administrator, Organizer, Conductor
 
 ### 3a. A project is Open for Participation
 
-1. System creates a participation record with status Open for the new member (Members and Organizers only).
+1. System creates a participation record with status Open for the new member (Members, Librarians and Organizers only).
 
 ## Postconditions
 

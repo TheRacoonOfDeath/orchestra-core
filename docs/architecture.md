@@ -132,7 +132,7 @@ Responsibilities:
 Email is a technical service without business rules, in its own plugin since orchestra-core 0.7.
 
 The domain plugins register **recipient groups**, following the same pattern as capabilities:
-orchestra-members the global groups (everyone, all members, all conductors, all organizers),
+orchestra-members the global groups (everyone, all members including librarians, all conductors, all organizers),
 orchestra-projects the project groups. orchestra-email resolves them,
 sends one email per recipient in the background (formatted text, optionally with attachments) and
 keeps a log without recipient addresses or texts, which senders see for their own emails

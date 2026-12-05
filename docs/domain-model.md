@@ -234,6 +234,9 @@ late responses.
 
 Completed projects leave the list of active projects and are listed separately.
 
+A project whose last day has passed but that is not completed yet is marked for the organizers, who
+are also reminded of all such projects by email at the start of every month.
+
 Members see the assignments (their own parts and sheet music, who plays which part) and the
 seating only from Parts Assigned on. Before, they are told that the parts have not been assigned
 yet, or that the seating has not been finished yet. Conductors and organizers always see them.

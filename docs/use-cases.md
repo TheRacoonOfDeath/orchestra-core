@@ -65,6 +65,7 @@ Administrators may perform all actions available to other actors.
 | UC-030 | Pay Project Fee | Member |
 | UC-031 | Verify Payments | Organizer |
 | UC-032 | Delete Member Or Request Deletion | Organizer, Administrator |
+| UC-033 | Remind Organizers To Complete Projects | System |
 
 ---
 
@@ -1169,3 +1170,38 @@ Organizer, Administrator
 
 - The account no longer exists. Decisions, payments and assignments remain as "Former member";
   pending participation records, comments, notes, answers, seats and the profile are deleted.
+
+---
+
+# UC-033 Remind Organizers To Complete Projects
+
+## Goal
+
+Remind the organizers of projects that have ended but were not completed.
+
+## Primary Actor
+
+System
+
+## Preconditions
+
+- orchestra-email is running.
+
+## Flow
+
+1. At the start of every month, the system looks for projects whose last day has passed and that are
+   Open for Participation, in Preparation or Parts Assigned (drafts are left out).
+2. If there are any, the system sends every organizer who receives automatic emails one automatic
+   email that lists these projects, each with its dates and a link to it.
+
+## Alternative Flows
+
+### 2a. No project to complete
+
+1. System sends nothing.
+
+## Postconditions
+
+- The email is not sent again in the same month.
+
+The text of the email is set by the organizers.

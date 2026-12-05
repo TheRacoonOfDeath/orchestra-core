@@ -97,7 +97,7 @@ banner is needed for the Orchestra plugins.
 
 | Data | Purpose | Basis | Who sees it | Kept |
 |------|---------|-------|-------------|------|
-| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers | History; anonymized when the account is deleted (pending records without payment are deleted, since orchestra-projects 0.47) |
+| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers. Derived from it, not stored: the "new member" mark for those who play their first project (since 0.48), for conductors and organizers | History; anonymized when the account is deleted (pending records without payment are deleted, since orchestra-projects 0.47) |
 | Member comment, organizer note | Planning | (b) | Organizers (the member: own comment) | Deleted by the eraser and with the account |
 | Answers to project fields (questions of a project, e.g. arrival) | Planning | (b) | The member, organizers | Deleted by the eraser, with the account, with the field and with the project |
 | Payment of the project fee (amount variant, marked as paid, verified; the variant can follow a profile field such as financial support) | Collecting fees, proof of payment | (b) | The member, organizers | Proof of payment, kept by the eraser; anonymized when the account is deleted |
@@ -175,6 +175,7 @@ profile values as sensitive:
 | Payments of project fees | Own | — | ✓ | ✓ |
 | Assignments, seating | From "Parts assigned" | ✓ | ✓ | ✓ |
 | Assignment history marks | — | ✓ | ✓ | ✓ |
+| "New member" mark (first project) | — | ✓ | ✓ | ✓ |
 | Email log | — | Own emails | Own emails | All emails |
 | CSV of participants with profiles | — | — | ✓ | ✓ |
 

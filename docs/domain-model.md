@@ -593,6 +593,15 @@ project (Never Played). New assignments are labelled "new" on the member's own p
 assignments of the project, and marked with an asterisk, explained in a legend, in the assignments
 PDF, so that members know which parts they have to learn.
 
+## New Members
+
+A member is **new** in a project when they accepted no project that started earlier (by the start
+dates; without them, or on the same day, the project created first is earlier). Only accepted
+participations count. A newcomer who accepts two running projects is new only in the earlier one.
+New members are labelled "new member" for conductors and organizers on the participation, the
+assignments and the seating, e.g. to seat them next to experienced players. Members do not see it.
+It is derived from the participation, not stored.
+
 ---
 
 # Communication Groups

@@ -207,7 +207,8 @@ Core provides the shared pieces in `Orchestra\Core\Ui`:
   explanation shows while it is hovered or focused, and after a click or tap until it is clicked
   again, clicked outside or Escape (`data-orchestra-hint`); the text is fixed to the screen, so
   tables (`overflow: hidden`) do not cut it off, and without JavaScript the browser shows it as the
-  button's title. orchestra-members uses it for the inactivity hint next to a member's status.
+  button's title. orchestra-members uses it for the inactivity hint next to a member's status,
+  orchestra-library (since 0.15) for the archive hint next to a piece.
   Everything else also works without JavaScript.
   Confirmations (`data-orchestra-confirm`, `data-orchestra-move-confirm`) ask in a `<dialog>` of
   the page since 0.21, whose confirm button repeats the label of the button that submitted (e.g.

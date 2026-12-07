@@ -850,6 +850,17 @@ Conductor, Organizer, Librarian
 2. Conductor archives the piece.
 3. System stores the archived status.
 
+## Alternative Flows
+
+### 1a. Hint in the library
+
+1. In the library list and in the piece editor, a "?" next to a piece that is not archived shows that
+   it has not been in a project's program for over a year (since orchestra-library 0.15 with
+   orchestra-projects 0.53). Hovering over or clicking it shows when it was last played and in which
+   project, or when the piece was added if it never was, and suggests archiving it.
+2. Only users who may edit pieces see it (conductors, organizers, librarians, administrators);
+   nothing is stored.
+
 ## Postconditions
 
 - The piece cannot be added to new programs.

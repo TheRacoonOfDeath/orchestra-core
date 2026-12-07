@@ -157,6 +157,22 @@ shortcode `[orchestra_seating]` were removed in orchestra-seating 0.16). See the
 
 ---
 
+## orchestra-decorations
+
+Optional, without business logic and needed by no other plugin:
+
+- small seasonal pictures and rare animations on the Orchestra pages for logged-in users
+  (Christmas, Easter, Halloween), never in wp-admin or on the rest of a website
+- the site setting of the seasons and a preview for administrators (Settings → General)
+- the profile checkbox "Show seasonal decorations" through orchestra-members' profile settings
+  (0.26 or later)
+
+It depends only on orchestra-core: it loads its files on the pages where core's `Assets` are
+enqueued. See the
+[orchestra-decorations documentation](https://github.com/TheRacoonOfDeath/orchestra-decorations/blob/main/docs/decorations.md).
+
+---
+
 ## Orchestra Pages
 
 Members, conductors and organizers use the site, never the dashboard: every function is available

@@ -126,15 +126,26 @@ No personal data of members: downloads are not logged, files do not keep who upl
 have a WordPress author, which is removed when that account is deleted. File names are shown to
 every member, so they should not contain names of people.
 
+### orchestra-decorations
+
+| Data | Purpose | Basis | Who sees it | Kept |
+|------|---------|-------|-------------|------|
+| Decorations turned off (opt-out, user meta) | Respecting the choice | (f) | The user (administrators on user-edit.php) | Until turned on again, erased or the account is deleted |
+| `sessionStorage` key `orchestra-decorations-last` (time of the last animation, no personal data) | Keeping the animations rare | (f) | Browser | Until the tab is closed |
+
+The session storage is not personal and only serves the page the user asked for, so no consent is
+needed (TDDDG §25(2) no. 2). Unlike the email opt-out, the eraser deletes the choice: the
+decorations then show again, which harms no one.
+
 ---
 
 ## Rights of the people
 
 | Right | How |
 |-------|-----|
-| Access (Art. 15), portability (Art. 20) | **Tools → Export Personal Data**: every plugin adds its data (profile, participation with comments, notes and payments, answers to project fields, assignments, projects run, seats, emails sent and written to the person). |
+| Access (Art. 15), portability (Art. 20) | **Tools → Export Personal Data**: every plugin adds its data (profile, participation with comments, notes and payments, answers to project fields, assignments, projects run, seats, emails sent and written to the person, the choice to hide the decorations). |
 | Rectification (Art. 16) | Members change their profile and email address themselves; organizers and administrators correct the rest. |
-| Erasure (Art. 17) | **Tools → Erase Personal Data** deletes what is not history: profile values, comments and notes, answers to project fields, being named as conductor or organizer, seats, references in the email log, changed parts. It keeps (and reports) participation (with the payments of fees, as proof of payment) and assignments as the orchestra's history and the inactive status and email opt-out, so that the account stays blocked and receives nothing. **Deleting the account** then anonymizes the history: it shows "Former member". |
+| Erasure (Art. 17) | **Tools → Erase Personal Data** deletes what is not history: profile values, comments and notes, answers to project fields, being named as conductor or organizer, seats, references in the email log, changed parts, the choice to hide the decorations. It keeps (and reports) participation (with the payments of fees, as proof of payment) and assignments as the orchestra's history and the inactive status and email opt-out, so that the account stays blocked and receives nothing. **Deleting the account** then anonymizes the history: it shows "Former member". |
 | Restriction, objection (Art. 18, 21) | Setting the member inactive stops all processing except the history and deletes the profile values. |
 | Withdrawing consent (Art. 7(3)) | Deleting the profile values; turning off automatic emails. |
 

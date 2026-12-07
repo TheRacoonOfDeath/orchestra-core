@@ -43,6 +43,8 @@
 | Email attachments until sent | orchestra-email | table `orchestra_email_attachments`, files in a private directory |
 | Seating plans (grid, organizer switch) | orchestra-seating | table `orchestra_seating_plans` |
 | Seats | orchestra-seating | table `orchestra_seating_seats` |
+| Whether a user turned the seasonal decorations off | orchestra-decorations | user meta `orchestra_decorations_hidden` |
+| Seasons turned off for the whole site | orchestra-decorations | option `orchestra_decorations_disabled` |
 
 ### Why custom post types for pieces and projects
 

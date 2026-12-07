@@ -751,6 +751,19 @@ Uses:
 
 ---
 
+## orchestra-decorations
+
+Owns:
+
+- Seasons and their decorations (no business data)
+- Each user's choice to hide them
+
+Uses:
+
+- The Orchestra pages (orchestra-core) and the profile settings (orchestra-members)
+
+---
+
 # Future Extensions
 
 The following concepts are intentionally excluded from Version 1:

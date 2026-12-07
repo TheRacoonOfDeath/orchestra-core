@@ -249,6 +249,12 @@ Who may email a group is decided by the plugin that registers it (see the capabi
 
 The seating of completed projects cannot be changed.
 
+### orchestra-decorations
+
+No capabilities of its own. Everyone sees the decorations unless they turn them off in their
+profile (which needs `orchestra_members_profile_edit`); the site setting of the seasons and the
+preview use WordPress's `manage_options` (administrators).
+
 ---
 
 ## Adding or Changing Capabilities

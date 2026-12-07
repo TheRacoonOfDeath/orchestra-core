@@ -18,7 +18,10 @@
  * - data-orchestra-switch                       on a <select>: in the same row (<tr> or
  *   [data-orchestra-row]), elements with data-orchestra-show-for="value1 value2" are only shown
  *   while one of these values is selected; also in rows added with data-orchestra-add-row
- * - data-orchestra-autosubmit                   on a <select> (since 0.20): submits its form as soon as
+ * - data-orchestra-required-together          on fields (since 0.22): in the same row (<tr> or
+ *   [data-orchestra-row]), all of them become required as soon as one has a value, e.g. a name and
+ *   its file; the browser then asks for the missing one instead of sending the form
+ * - data-orchestra-autosubmit                  on a <select> (since 0.20): submits its form as soon as
  *   another option is chosen and hides the form's submit buttons, which are only needed without
  *   JavaScript
  * - data-orchestra-sortable                     on a container (e.g. <tbody>): its children move one
@@ -320,6 +323,33 @@
         }
     });
     applySwitches(document);
+
+    // Fields required together -------------------------------------------------------------------
+
+    // Checked by the browser before sending, so a chosen file is not lost to a server error.
+    function applyRequiredTogether(field) {
+        var row = field.closest('[data-orchestra-row], tr');
+        if (!row) {
+            return;
+        }
+        var fields = row.querySelectorAll('[data-orchestra-required-together]');
+        var filled = Array.prototype.some.call(fields, function (element) {
+            return element.value !== '';
+        });
+        fields.forEach(function (element) {
+            element.required = filled;
+        });
+    }
+
+    ['input', 'change'].forEach(function (type) {
+        document.addEventListener(type, function (event) {
+            if (event.target instanceof Element && event.target.hasAttribute('data-orchestra-required-together')) {
+                applyRequiredTogether(event.target);
+            }
+        });
+    });
+    // The browser may restore values when going back to the page.
+    document.querySelectorAll('[data-orchestra-required-together]').forEach(applyRequiredTogether);
 
     // Selects that submit their form on change: the form's buttons are only needed without JavaScript.
     document.querySelectorAll('select[data-orchestra-autosubmit]').forEach(function (select) {

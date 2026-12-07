@@ -197,7 +197,11 @@ Core provides the shared pieces in `Orchestra\Core\Ui`:
   script (e.g. `data-orchestra-switch` and `data-orchestra-show-for` show the parts of a row that
   belong to the selected option, since 0.14; `data-orchestra-copy` on a hidden button copies a
   field to the clipboard, since 0.16; `data-orchestra-autosubmit` on a `<select>` submits its form
-  on change and hides the form's button, which is there for use without JavaScript, since 0.20). Rows of a `data-orchestra-sortable` container are moved with
+  on change and hides the form's button, which is there for use without JavaScript, since 0.20;
+  `data-orchestra-required-together` on fields of a row makes all of them required as soon as one
+  has a value, since 0.22, so the browser asks for a missing name before a chosen file would be lost
+  to a server error and the reload after it, which no page can refill; the server checks the rule
+  again). Rows of a `data-orchestra-sortable` container are moved with
   the up and down buttons of `Html::moveButtons()` (since 0.19; drag and drop until 0.18, which
   was fiddly on phones and in long lists). Everything else also works without JavaScript.
   Confirmations (`data-orchestra-confirm`, `data-orchestra-move-confirm`) ask in a `<dialog>` of

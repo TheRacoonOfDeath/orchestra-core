@@ -121,6 +121,25 @@ final class Html
     }
 
     /**
+     * Since 0.23: a "?" next to something (e.g. a status) that shows a short explanation when it is
+     * hovered, focused or clicked (data-orchestra-hint in orchestra-ui.js). Without JavaScript the
+     * browser shows the text as the button's title.
+     *
+     * @param string $text The explanation, plain text
+     * @param string $label What the button does, for screen readers; "More information" if empty
+     */
+    public static function hint(string $text, string $label = ''): string
+    {
+        $label = $label === '' ? \__('More information', 'orchestra-core') : $label;
+
+        return '<span class="orchestra-hint">'
+            . '<button type="button" class="orchestra-hint__button" data-orchestra-hint aria-expanded="false"'
+            . ' aria-label="' . \esc_attr($label) . '" title="' . \esc_attr($text) . '">'
+            . '<span aria-hidden="true">?</span></button>'
+            . '<span class="orchestra-hint__text" role="tooltip">' . \esc_html($text) . '</span></span>';
+    }
+
+    /**
      * @param list<array{string, string}> $items Label (plain text) and value (HTML, already escaped)
      */
     public static function details(array $items): string

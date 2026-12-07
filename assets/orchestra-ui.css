@@ -480,6 +480,68 @@ a.orchestra-card:focus-visible {
     vertical-align: middle;
 }
 
+/* Hints (Html::hint(), since 0.23): a "?" whose text orchestra-ui.js shows on hover, focus or click.
+ * The text is fixed to the screen, so containers with overflow: hidden (tables) do not cut it off. */
+
+.orchestra-hint {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.orchestra .orchestra-hint__button {
+    align-items: center;
+    background: color-mix(in srgb, var(--orchestra-warning) 15%, transparent);
+    border: 0;
+    border-radius: 999px;
+    color: var(--orchestra-warning);
+    cursor: help;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.8em;
+    font-weight: 700;
+    height: 1.5em;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    min-height: 0;
+    padding: 0;
+    width: 1.5em;
+}
+
+.orchestra .orchestra-hint__button:hover,
+.orchestra .orchestra-hint__button[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--orchestra-warning) 28%, transparent);
+}
+
+.orchestra .orchestra-hint__button:focus-visible {
+    outline: 2px solid var(--orchestra-warning);
+    outline-offset: 2px;
+}
+
+.orchestra-hint__text {
+    display: none;
+}
+
+.orchestra-hint.is-open .orchestra-hint__text {
+    background: #1d2327;
+    border-radius: var(--orchestra-radius-small);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+    color: #fff;
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    left: 0;
+    line-height: 1.4;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: 0.5rem 0.7rem;
+    position: fixed;
+    text-align: left;
+    top: 0;
+    white-space: normal;
+    width: max-content;
+    z-index: 100000;
+}
+
 .orchestra-description {
     border-top: 1px solid var(--orchestra-border);
     padding-top: 0.75rem;

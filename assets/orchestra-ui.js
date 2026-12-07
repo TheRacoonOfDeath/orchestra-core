@@ -31,6 +31,9 @@
  * - data-orchestra-copy="element-id"           on a button (rendered hidden, shown by this script):
  *   copies the value (or the text) of that element to the clipboard; the button's label becomes
  *   data-orchestra-copied="Copied" for a few seconds
+ * - data-orchestra-hint                       on the "?" button of Html::hint() (since 0.23): shows
+ *   the text next to it while it is hovered or focused, and until clicked again, clicked outside
+ *   or Escape after a click or tap; the text is fixed to the screen, so tables do not cut it off
  * - Unsaved changes (since 0.19): leaving a page after changing a form that posts to admin-post.php
  *   (typing, choosing, adding, removing or moving rows) asks first, until the form is submitted.
  *   Scripts that change a form without input events dispatch an "orchestra:change" event (bubbling)
@@ -515,6 +518,127 @@
     });
 
     updateAllMoveButtons();
+
+    // Hints ------------------------------------------------------------------------------------
+
+    var HINT_GAP = 6;
+    var HINT_MARGIN = 8;
+    var openHint = null;
+    var hintPinned = false;
+
+    // The browser's own tooltip (the title, for pages without JavaScript) would show the text twice.
+    document.querySelectorAll('[data-orchestra-hint][title]').forEach(function (button) {
+        button.removeAttribute('title');
+    });
+
+    // The text is fixed to the screen: below the button, or above it if there is no room below.
+    function placeHint(hint) {
+        var button = hint.querySelector('[data-orchestra-hint]');
+        var text = hint.querySelector('.orchestra-hint__text');
+        if (!button || !text) {
+            return;
+        }
+        var rect = button.getBoundingClientRect();
+        var left = rect.left + rect.width / 2 - text.offsetWidth / 2;
+        left = Math.max(HINT_MARGIN, Math.min(left, window.innerWidth - text.offsetWidth - HINT_MARGIN));
+        var top = rect.bottom + HINT_GAP;
+        if (top + text.offsetHeight > window.innerHeight - HINT_MARGIN
+            && rect.top - HINT_GAP - text.offsetHeight >= HINT_MARGIN) {
+            top = rect.top - HINT_GAP - text.offsetHeight;
+        }
+        text.style.left = left + 'px';
+        text.style.top = top + 'px';
+    }
+
+    function closeHint() {
+        if (!openHint) {
+            return;
+        }
+        openHint.classList.remove('is-open');
+        var button = openHint.querySelector('[data-orchestra-hint]');
+        if (button) {
+            button.setAttribute('aria-expanded', 'false');
+        }
+        openHint = null;
+        hintPinned = false;
+    }
+
+    // Pinned hints (opened by a click or tap) stay open until clicked again, clicked outside or Escape.
+    function openHintOf(button, pinned) {
+        var hint = button.closest('.orchestra-hint');
+        if (!hint) {
+            return;
+        }
+        if (openHint !== hint) {
+            closeHint();
+        }
+        openHint = hint;
+        hintPinned = hintPinned || pinned;
+        hint.classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+        placeHint(hint);
+    }
+
+    function hintButton(target) {
+        return target instanceof Element ? target.closest('[data-orchestra-hint]') : null;
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = hintButton(event.target);
+        if (button) {
+            event.preventDefault();
+            if (openHint === button.closest('.orchestra-hint') && hintPinned) {
+                closeHint();
+            } else {
+                openHintOf(button, true);
+            }
+            return;
+        }
+        if (openHint && !(event.target instanceof Node && openHint.contains(event.target))) {
+            closeHint();
+        }
+    });
+
+    document.addEventListener('pointerover', function (event) {
+        var button = hintButton(event.target);
+        if (button && event.pointerType === 'mouse') {
+            openHintOf(button, false);
+        }
+    });
+
+    document.addEventListener('pointerout', function (event) {
+        var button = hintButton(event.target);
+        if (button && event.pointerType === 'mouse' && !hintPinned && !button.contains(event.relatedTarget)) {
+            closeHint();
+        }
+    });
+
+    document.addEventListener('focusin', function (event) {
+        var button = hintButton(event.target);
+        if (button) {
+            openHintOf(button, false);
+        }
+    });
+
+    document.addEventListener('focusout', function (event) {
+        if (hintButton(event.target) && !hintPinned) {
+            closeHint();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && openHint) {
+            closeHint();
+        }
+    });
+
+    ['scroll', 'resize'].forEach(function (type) {
+        window.addEventListener(type, function () {
+            if (openHint) {
+                placeHint(openHint);
+            }
+        }, { capture: true, passive: true });
+    });
 
     // Unsaved changes --------------------------------------------------------------------------
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-core\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 13:17+0100\n"
+"POT-Creation-Date: 2026-12-07 16:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -151,6 +151,14 @@ msgid ""
 "members."
 msgstr ""
 
+#: src/Ui/Assets.php:42
+msgid "OK"
+msgstr ""
+
+#: src/Ui/Assets.php:43
+msgid "Cancel"
+msgstr ""
+
 #: src/Ui/EmailMoved.php:39
 msgid ""
 "Emails are now a plugin of their own: Orchestra Email. Install and activate "
@@ -171,27 +179,31 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: src/Ui/Html.php:142
+#: src/Ui/Html.php:133
+msgid "More information"
+msgstr ""
+
+#: src/Ui/Html.php:161
 msgid "Sections"
 msgstr ""
 
 #. translators: %s: name of the row, e.g. a part
-#: src/Ui/Html.php:160
+#: src/Ui/Html.php:179
 #, php-format
 msgid "Move \"%s\" up"
 msgstr ""
 
 #. translators: %s: name of the row, e.g. a part
-#: src/Ui/Html.php:162
+#: src/Ui/Html.php:181
 #, php-format
 msgid "Move \"%s\" down"
 msgstr ""
 
-#: src/Ui/Html.php:166
+#: src/Ui/Html.php:185
 msgid "Move up"
 msgstr ""
 
-#: src/Ui/Html.php:169
+#: src/Ui/Html.php:188
 msgid "Move down"
 msgstr ""
 
@@ -279,14 +291,6 @@ msgstr ""
 
 #: src/Ui/Notices.php:76
 msgid "Close"
-msgstr ""
-
-#: src/Ui/Assets.php:42
-msgid "OK"
-msgstr ""
-
-#: src/Ui/Assets.php:43
-msgid "Cancel"
 msgstr ""
 
 #: src/Ui/PageSetup.php:35

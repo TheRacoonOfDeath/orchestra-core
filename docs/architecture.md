@@ -203,7 +203,12 @@ Core provides the shared pieces in `Orchestra\Core\Ui`:
   to a server error and the reload after it, which no page can refill; the server checks the rule
   again). Rows of a `data-orchestra-sortable` container are moved with
   the up and down buttons of `Html::moveButtons()` (since 0.19; drag and drop until 0.18, which
-  was fiddly on phones and in long lists). Everything else also works without JavaScript.
+  was fiddly on phones and in long lists). `Html::hint()` (since 0.23) is a "?" whose short
+  explanation shows while it is hovered or focused, and after a click or tap until it is clicked
+  again, clicked outside or Escape (`data-orchestra-hint`); the text is fixed to the screen, so
+  tables (`overflow: hidden`) do not cut it off, and without JavaScript the browser shows it as the
+  button's title. orchestra-members uses it for the inactivity hint next to a member's status.
+  Everything else also works without JavaScript.
   Confirmations (`data-orchestra-confirm`, `data-orchestra-move-confirm`) ask in a `<dialog>` of
   the page since 0.21, whose confirm button repeats the label of the button that submitted (e.g.
   "Accept"); clicks in its first 300 ms are ignored, so a double tap cannot confirm. Until 0.20

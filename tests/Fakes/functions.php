@@ -152,6 +152,11 @@ function esc_html(string $text): string
     return \htmlspecialchars($text, ENT_QUOTES);
 }
 
+function esc_attr(string $text): string
+{
+    return \htmlspecialchars($text, ENT_QUOTES);
+}
+
 function wp_date(string $format, ?int $timestamp = null): string
 {
     return \gmdate($format, $timestamp ?? \time());

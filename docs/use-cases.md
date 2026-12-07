@@ -813,7 +813,7 @@ Organizer
 
 1. In the member list and on the member's page, a "?" next to the status of an active player shows
    that they have not taken part in a project for over a year (since orchestra-members 0.25 with
-   orchestra-projects 0.51). Hovering over or clicking it shows when they last took part, or when
+   orchestra-projects 0.52). Hovering over or clicking it shows when they last took part, or when
    the account was created if they never did, and recommends setting them inactive.
 2. Only users who may change the status see it (organizers, administrators); nothing is stored.
 

@@ -212,6 +212,7 @@ The project fields the project asks its participants (see Project Field).
   discounted amount. Without one, members choose which amount they pay.
 - Bank details: recipient, IBAN and purpose of the transfer. Empty parts are taken from the
   orchestra's default bank details.
+- Payment deadline (optional): until when participants should pay
 
 ## Lifecycle
 
@@ -257,6 +258,14 @@ seating.
 
 Everyone who can see the project sees the amounts. Members who accepted also see what they owe,
 the bank details, and mark the fee as paid (see Participation).
+
+### Payment deadline
+
+The payment deadline is information only: payments are recorded before and after it. Seven days
+before it, and again seven days after it, every accepted participant whose payment the organizers
+have not verified yet receives a reminder email, also those who marked the fee as paid themselves:
+the email asks them to contact an organizer, who checks that the payment arrived. Each email is sent
+once per deadline, and only if the deadline was set by its day.
 
 ### Registration deadline
 

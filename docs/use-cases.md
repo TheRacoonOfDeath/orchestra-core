@@ -66,6 +66,7 @@ Administrators may perform all actions available to other actors.
 | UC-031 | Verify Payments | Organizer |
 | UC-032 | Delete Member Or Request Deletion | Organizer, Administrator |
 | UC-033 | Remind Organizers To Complete Projects | System |
+| UC-034 | Remind Participants To Pay | System |
 
 ---
 
@@ -1038,11 +1039,12 @@ Organizer
 3. Organizer chooses the checkbox profile field that gives the discount (e.g. "Financial support"),
    or lets the members choose.
 4. Organizer optionally enters bank details for this project; empty fields use the defaults.
-5. System checks the amounts and the IBAN and stores the fee.
+5. Organizer optionally enters a payment deadline (see UC-034).
+6. System checks the amounts, the IBAN and the deadline and stores the fee.
 
 ## Alternative Flows
 
-### 5a. Invalid amount or IBAN
+### 6a. Invalid amount, IBAN or deadline
 
 1. System saves nothing of the fee and names the problem.
 
@@ -1205,3 +1207,36 @@ System
 - The email is not sent again in the same month.
 
 The text of the email is set by the organizers.
+
+---
+
+# UC-034 Remind Participants To Pay
+
+## Goal
+
+Remind the participants whose payment of the project fee is not verified of the payment deadline.
+
+## Primary Actor
+
+System
+
+## Preconditions
+
+- The project has a fee with a payment deadline and is not a draft.
+- orchestra-email is running.
+
+## Flow
+
+1. Seven days before the deadline, if the deadline was set by then, the system sends the automatic
+   payment reminder to every active accepted participant whose payment is not verified and who
+   receives automatic emails.
+2. Seven days after the deadline, if the deadline was set by then, the system sends these
+   participants the automatic "payment deadline passed" email.
+3. Both texts ask participants who already marked the fee as paid to contact an organizer, who
+   checks that the payment arrived (UC-031).
+
+## Postconditions
+
+- Neither email is sent again for this deadline.
+
+The texts of both emails are set by the organizers.

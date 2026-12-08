@@ -86,7 +86,7 @@ banner is needed for the Orchestra plugins.
 
 | Data | Purpose | Basis | Who sees it | Kept |
 |------|---------|-------|-------------|------|
-| Name, email address, role (WordPress user) | Account, contact | (b) | Organizers, administrators; names: everyone | Until the account is deleted |
+| Name, email address, role (WordPress user) | Account, contact | (b) | Organizers, administrators; email addresses of active members: conductors (since orchestra-members 0.27); names: everyone | Until the account is deleted |
 | Profile fields chosen by the administrators (e.g. dietary restrictions, financial support) | Planning projects | (a), 9(2)(a) | The member, organizers, administrators | Deleted when set inactive, when the Orchestra role is removed, when the field is deleted, by the eraser |
 | Birth date (since orchestra-members 0.22) | Planning projects (e.g. age for funding or insurance) | (a) | The member, organizers, administrators | Deleted when set inactive, when the Orchestra role is removed, by the eraser |
 | Active status | Blocking former members | (f) | Organizers, administrators | Until the account is deleted |
@@ -177,7 +177,7 @@ profile values as sensitive:
 | | Member, Librarian | Conductor | Organizer | Administrator |
 |---|---|---|---|---|
 | Names of other members | In projects (accepted, parts, seating) | Member list | Member list | All |
-| Email addresses | Own | Of groups they may email | Of groups they may email, member list | All |
+| Email addresses | Own | Of groups they may email; of single active members (contact details) | Of groups they may email, member list | All |
 | Active status of others | — | ✓ | ✓ | ✓ |
 | Profile values | Own | Own | All | All |
 | Declined / pending participation | Own | ✓ | ✓ | ✓ |

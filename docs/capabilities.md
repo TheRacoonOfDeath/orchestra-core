@@ -168,6 +168,7 @@ Capabilities marked *meta* are checked with an object ID.
 |-----------|:------:|:---------:|:---------:|:---------:|
 | `orchestra_members_directory_read` (names of all members) | | ✓ | ✓ | |
 | `orchestra_members_profile_read` *meta* → `_read_own` / `_read_others` | own | own | own + others | own |
+| `orchestra_members_contact_read` (name and email address of active members, without the profile; since members 0.27) | | ✓ | ✓ | |
 | `orchestra_members_profile_edit` *meta* → `_edit_own` / `_edit_others` | own | own | own | own |
 | `orchestra_members_status_edit` (active / inactive) | | | ✓ | |
 | `orchestra_members_member_create` (add users as members; only administrators choose another role) | | ✓ | ✓ | |
@@ -182,7 +183,9 @@ Conductors and organizers add people with the role Member (`orchestra_members_me
 Choosing another role requires the WordPress capability `promote_users` (administrators).
 
 Profiles contain sensitive personal data (e.g. dietary restrictions, financial support), so only
-organizers and administrators may read other members' profiles.
+organizers and administrators may read other members' profiles. Conductors see only the contact
+details of a member (`orchestra_members_contact_read`), since they need to write to single people
+and already see the addresses of the groups they may email.
 
 Deleting an account is permanent and anonymizes its history (since orchestra-members 0.24, UC-032).
 Organizers delete only accounts with the single role Member and without history; for all others

@@ -425,6 +425,11 @@ Organizer, Conductor
 1. System warns that the assignments for this piece will be removed.
 2. On confirmation, the program entry and its assignments are removed.
 
+### 3a. User edits a piece of the program
+
+1. User (or a librarian) clicks the title of a piece in the program.
+2. System opens the piece editor of the library; its back link leads to the program.
+
 ## Postconditions
 
 - Ordered project program exists.

@@ -147,5 +147,29 @@ Every plugin owns its data. Cross-plugin database access is forbidden; use publi
   ```
 - Only use core classes inside hooks (`plugins_loaded` or later), never while the plugin file is
   being loaded, because WordPress does not guarantee the plugin load order.
+- Declare the versions the plugin needs in its `Plugin` class and check them first on
+  `plugins_loaded` (see [architecture.md](architecture.md#dependency-check)):
+
+  ```php
+  public const VERSION = '0.55.0'; // always the same as "Version:" in the plugin header
+  public const REQUIRES = [CorePlugin::class => '0.24.0', LibraryPlugin::class => '0.17.0'];
+  public const SUPPORTS = [EmailPlugin::class => '0.14.0']; // optional integrations
+
+  public function registerFeatures(): void
+  {
+      if (!\class_exists(Dependencies::class)) { // orchestra-core older than 0.24
+          \add_action('admin_notices', [$this, 'renderMissingCoreNotice']);
+          return;
+      }
+      if (!Dependencies::check(self::class, [ProjectsShortcode::TAG])) {
+          return;
+      }
+      $email = Dependencies::supports(self::class, EmailPlugin::class);
+      …
+  ```
+- When code starts using something new of another plugin (a method, a hook, a class), raise the
+  minimum in `REQUIRES` (or `SUPPORTS`) together with the `composer.json` constraint. Each plugin's
+  `PluginVersionTest` fails if `VERSION` differs from the header or a minimum differs from the
+  constraint, so `composer check` and the release workflow catch both.
 - Register capabilities in the `orchestra_core_register_capabilities` action.
 - Each plugin provides an `uninstall.php` that removes its data. Deactivation never deletes data.

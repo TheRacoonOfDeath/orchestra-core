@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-core\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 16:04+0100\n"
+"POT-Creation-Date: 2026-12-14 22:51+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -28,6 +28,44 @@ msgstr "Orchesterorganisator"
 #: src/Authorization/Roles.php:42
 msgid "Orchestra Librarian"
 msgstr "Orchesternotenwart"
+
+#: src/Dependencies.php:132
+msgid "This area is being updated. Please try again in a few minutes."
+msgstr "Dieser Bereich wird gerade aktualisiert. Bitte versuche es in ein paar Minuten noch einmal."
+
+#: src/Dependencies.php:151
+msgid "Orchestra plugins need an update"
+msgstr "Orchester-Plugins brauchen ein Update"
+
+#. translators: 1: plugin, e.g. Orchestra Seating, 2: plugin it needs, e.g. Orchestra Projects
+#: src/Dependencies.php:165
+#, php-format
+msgid "%1$s is switched off because %2$s is switched off."
+msgstr "%1$s ist ausgeschaltet, weil %2$s ausgeschaltet ist."
+
+#: src/Dependencies.php:174
+#, php-format
+msgid ""
+"%1$s is switched off: it needs %2$s %3$s or later. Please activate %2$s."
+msgstr "%1$s ist ausgeschaltet: Es braucht %2$s %3$s oder neuer. Bitte aktiviere %2$s."
+
+#: src/Dependencies.php:182
+msgid "an older version"
+msgstr "eine ältere Version"
+
+#: src/Dependencies.php:188
+#, php-format
+msgid ""
+"%1$s works without %2$s until %2$s is updated to %3$s or later (installed: "
+"%4$s)."
+msgstr "%1$s läuft ohne %2$s, bis %2$s auf %3$s oder neuer aktualisiert ist (installiert: %4$s)."
+
+#: src/Dependencies.php:199
+#, php-format
+msgid ""
+"%1$s is switched off: it needs %2$s %3$s or later (installed: %4$s). Please "
+"update %2$s."
+msgstr "%1$s ist ausgeschaltet: Es braucht %2$s %3$s oder neuer (installiert: %4$s). Bitte aktualisiere %2$s."
 
 #: src/Files/PrivateDirectoryCheck.php:152
 #: src/Files/PrivateDirectoryCheck.php:206

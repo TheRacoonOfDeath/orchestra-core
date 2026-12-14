@@ -209,3 +209,15 @@ class WP_Error
         return array_keys($this->errors);
     }
 }
+
+function add_action(string $hook, callable $callback, int $priority = 10, int $args = 1): bool
+{
+    WordPress::$actions[] = $hook;
+
+    return true;
+}
+
+function add_shortcode(string $tag, callable $callback): void
+{
+    WordPress::$shortcodes[$tag] = $callback;
+}

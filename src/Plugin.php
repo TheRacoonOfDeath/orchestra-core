@@ -28,6 +28,11 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 final class Plugin
 {
     /**
+     * The version in the plugin header; other plugins require it through {@see Dependencies}.
+     */
+    public const VERSION = '0.23.0';
+
+    /**
      * Fired on `init` with the {@see CapabilityRegistry}. Orchestra plugins register their capabilities here.
      */
     public const REGISTER_CAPABILITIES_ACTION = 'orchestra_core_register_capabilities';

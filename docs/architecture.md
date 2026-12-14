@@ -89,6 +89,35 @@ All other plugins depend on orchestra-core (`Requires Plugins: orchestra-core`).
 Domain plugins do not depend on each other's internals; they communicate through public services,
 actions and filters.
 
+### Dependency check
+
+Since 0.24, `Orchestra\Core\Dependencies` checks the **versions** of the plugins a plugin needs.
+`Requires Plugins:` only checks that they are active, and WordPress updates plugins one by one: a
+consumer updated before its provider would call code that does not exist yet and break the site with
+a fatal error.
+
+- Every plugin's `Plugin` class declares `VERSION` (the `Version:` of its header), `REQUIRES`
+  (plugin class => minimum version; without them the plugin is switched off) and, if it has
+  optional integrations, `SUPPORTS` (same format).
+- `Dependencies::check(Plugin::class, [shortcodes])` runs first in the plugin's `plugins_loaded`
+  callback. It is true if every required plugin is active, at least the required version and itself
+  not switched off (checked recursively: seating is off while library is too old for projects).
+  A plugin class without `VERSION` is a release from before the check and counts as too old.
+- A plugin whose check fails registers nothing. Users with `update_plugins` get one notice in
+  wp-admin that lists every problem ("Orchestra Projects is switched off: it needs Orchestra Library
+  0.17.0 or later (installed: 0.16.0). Please update Orchestra Library."), and the plugin's
+  shortcodes say "This area is being updated. Please try again in a few minutes." instead of
+  showing the raw shortcode. The update checker still runs, so the update can be installed.
+- `Dependencies::supports(Plugin::class, Optional::class)` is true if an optional plugin of
+  `SUPPORTS` is active, recent enough and not switched off. A missing optional plugin is normal;
+  one that is too old is listed in the notice, and the integration stays off until it is updated
+  (e.g. members and projects without the email groups of an old orchestra-email).
+- With an orchestra-core older than 0.24 (no `Dependencies`), the plugins show their own notice
+  "… requires Orchestra Core 0.24 or later" and stay switched off.
+
+So the update order on a site no longer matters: a plugin waits, switched off, until the plugins
+it needs are updated too.
+
 ---
 
 ## orchestra-members

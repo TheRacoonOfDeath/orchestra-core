@@ -26,8 +26,16 @@ final class WordPress
 
     public static string|false $referer = false;
 
+    /** @var list<string> hook names passed to add_action() */
+    public static array $actions = [];
+
+    /** @var array<string, callable> shortcode tag => callback */
+    public static array $shortcodes = [];
+
     public static function reset(): void
     {
+        self::$actions = [];
+        self::$shortcodes = [];
         self::$roles = [];
         self::$options = [];
         self::$users = [];

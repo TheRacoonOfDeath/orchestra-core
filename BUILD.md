@@ -28,7 +28,8 @@ Your local `vendor/` directory is never copied.
 ## Releasing
 
 1. Run `composer check`.
-2. Bump `Version:` in `orchestra-core.php`.
+2. Bump `Version:` in `orchestra-core.php` and `Plugin::VERSION` (every plugin has both; its
+   `PluginVersionTest` fails if they differ).
 3. Commit and push, then push an annotated tag with short user-facing notes:
    `git tag -a v{VERSION} -m "notes" && git push origin v{VERSION}`. GitHub Actions runs
    `composer check`, builds the zip and `update.json` with `./build-plugin.sh`, signs their build

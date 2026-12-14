@@ -30,7 +30,7 @@ final class Plugin
     /**
      * The version in the plugin header; other plugins require it through {@see Dependencies}.
      */
-    public const VERSION = '0.23.0';
+    public const VERSION = '0.24.0';
 
     /**
      * Fired on `init` with the {@see CapabilityRegistry}. Orchestra plugins register their capabilities here.

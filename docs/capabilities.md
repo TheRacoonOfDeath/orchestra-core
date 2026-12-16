@@ -215,8 +215,8 @@ and assignment history refer to them.
 | `orchestra_projects_project_delete` (delete every project) | | | | |
 | `orchestra_projects_project_delete_unopened` (delete projects that were never opened for participation) | | | ✓ | |
 | `orchestra_projects_program_manage` | | ✓ | ✓ | |
-| `orchestra_projects_participation_read` *meta* → `_read_own` / `_read_others` | own | others | own + others | own |
-| `orchestra_projects_participation_respond` *meta* → `_respond_own` / `orchestra_projects_participation_manage` | own | | own + others | own |
+| `orchestra_projects_participation_read` *meta* → `_read_own` / `_read_others` | own | own + others | own + others | own |
+| `orchestra_projects_participation_respond` *meta* → `_respond_own` / `orchestra_projects_participation_manage` | own | own | own + others | own |
 | `orchestra_projects_participation_manage` (change any decision, see and verify the payments of fees) | | | ✓ | |
 | `orchestra_projects_participants_read` (names of everyone who accepted) | ✓ | ✓ | ✓ | ✓ |
 | `orchestra_projects_participation_export` (accepted participants with their profiles as CSV) | | | ✓ | |
@@ -229,8 +229,9 @@ and assignment history refer to them.
 
 Administrators have every capability.
 
-Organizers and librarians may also play in projects, so they have the member capabilities for
-their own participation. Conductors do not play.
+Organizers, librarians and (since orchestra-projects 0.57) conductors may also play in projects, so
+they have the member capabilities for their own participation. Whether the conductors and
+organizers on a project's staff play is decided in the project form, not by a capability.
 
 Which projects members can see and when they can respond depends on the project status. These
 rules are business rules of orchestra-projects, checked in addition to the capabilities.

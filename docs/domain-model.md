@@ -103,7 +103,8 @@ Owned by orchestra-members.
 - Member: plays in projects.
 - Organizer: manages projects and participation, and also the library (but does not delete
   pieces). Organizers may also play in projects.
-- Conductor: manages the library and assignments. Conductors do not play in projects.
+- Conductor: manages the library and assignments. Since orchestra-projects 0.57 conductors may
+  also play in projects, like organizers.
 - Librarian: plays in projects like a member and also manages the library (but does not delete
   pieces).
 - Administrator: everything.
@@ -662,8 +663,9 @@ seating itself does not depend on a piece.
 ## Business Rules
 
 - Every project has at most one seating plan.
-- Seated are the accepted participants who are active members, librarians or organizers. Conductors are never
-  seated. Organizers are seated by default; this can be switched off per project.
+- Seated are the accepted participants who are active and have an orchestra role. Who plays is
+  decided by the participation in orchestra-projects, not by the seating (since orchestra-seating
+  0.20; before, conductors were never seated and a switch per project left organizers out).
 - A new plan has a seat for everyone. Rows and columns can be inserted and deleted anywhere;
   people on a deleted row or column are no longer seated. The grid never grows by itself.
 - A person can be put between two people of a row; the others move towards the nearest empty seat

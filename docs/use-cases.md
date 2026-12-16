@@ -22,7 +22,9 @@ The system defines five actor types:
 - Librarian
 - Administrator
 
-Organizers and Librarians can also act as Members (they may play in projects). Conductors cannot.
+Organizers, Librarians and (since orchestra-projects 0.57) Conductors can also act as Members (they
+may play in projects). The conductors and organizers on a project's staff don't respond: the
+project form says whether they play, and those who play are accepted right away.
 Organizers and Librarians maintain the library like Conductors.
 
 Administrators may perform all actions available to other actors.

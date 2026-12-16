@@ -97,12 +97,12 @@ banner is needed for the Orchestra plugins.
 
 | Data | Purpose | Basis | Who sees it | Kept |
 |------|---------|-------|-------------|------|
-| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers. Derived from it, not stored: the "new member" mark for those who play their first project (since 0.49), for conductors and organizers; the hint that a player has not taken part for over a year (since orchestra-projects 0.52, with orchestra-members 0.25), for those who may change the status | History; anonymized when the account is deleted (pending records without payment are deleted, since orchestra-projects 0.47) |
+| Participation (decision, dates, who entered it) | Planning | (b) | Accepted names: everyone who sees the project; the rest: conductors, organizers. Derived from it, not stored: the "new member" mark for those who play their first project (since 0.49), for conductors and organizers; the hint that a player has not taken part for over a year (since orchestra-projects 0.52, with orchestra-members 0.25; since 0.57 running a project as staff counts), for those who may change the status | History; anonymized when the account is deleted (pending records without payment are deleted, since orchestra-projects 0.47) |
 | Member comment, organizer note | Planning | (b) | Organizers (the member: own comment) | Deleted by the eraser and with the account |
 | Answers to project fields (questions of a project, e.g. arrival) | Planning | (b) | The member, organizers | Deleted by the eraser, with the account, with the field and with the project |
 | Payment of the project fee (amount variant, marked as paid, verified; the variant can follow a profile field such as financial support) | Collecting fees, proof of payment | (b) | The member, organizers | Proof of payment, kept by the eraser; anonymized when the account is deleted |
 | Assignments (who plays which part) | Planning, history | (b), (f) | Everyone from "Parts assigned"; history marks: conductors, organizers | History; anonymized when the account is deleted |
-| Conductors and organizers of a project | Information | (b) | Everyone who sees the project | Deleted by the eraser and with the account |
+| Conductors and organizers of a project, and whether they play (since 0.57) | Information, planning | (b) | Names: everyone who sees the project; whether they play: organizers (project form) | Deleted by the eraser and with the account |
 | Changed parts not yet reported | Informing members | (b) | Conductors, organizers | Until reported or dismissed |
 | CSV of accepted participants with birth date, age at the project's start, profile fields, answers to project fields and payments | Planning (e.g. catering, funding) | (b), (a) | Organizers who may read all those profiles | Not stored on the site |
 

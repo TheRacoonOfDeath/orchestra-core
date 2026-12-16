@@ -615,11 +615,13 @@ Conductor, Organizer
 
 1. User opens the assignments of a piece in the project.
 2. User selects a part.
-3. System lists the accepted participants who have no part in this piece yet and marks for each
-   of them:
+3. System lists the accepted participants who have no part in this piece yet, grouped under
+   visible headings (empty groups are left out):
     - Played Last Time
-    - Played in a Completed Project
+    - Played Before (in any other project)
     - Never Played
+
+   It also tells screen reader users who played the part in a completed project.
 4. User selects one or more members.
 5. System stores the assignments.
 

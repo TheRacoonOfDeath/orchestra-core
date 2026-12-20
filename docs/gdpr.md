@@ -110,7 +110,7 @@ banner is needed for the Orchestra plugins.
 
 | Data | Purpose | Basis | Who sees it | Kept |
 |------|---------|-------|-------------|------|
-| Seats (who sits where) | Rehearsals and concerts | (b) | Everyone from "Parts assigned"; arranging: conductors, organizers | Deleted by the eraser and with the account; people who no longer take part are hidden |
+| Seats (who sits where, per project and per piece with a seating of its own) | Rehearsals and concerts | (b) | Everyone from "Parts assigned"; arranging: conductors, organizers | Deleted by the eraser and with the account; people who no longer take part are hidden |
 
 ### orchestra-email
 

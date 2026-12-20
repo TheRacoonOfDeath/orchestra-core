@@ -657,12 +657,15 @@ administrators those of everyone.
 ## Description
 
 A seating plan shows who sits where in a project. It is a grid of seats of equal size; each seat
-holds one person and shows their name and their part (voice) in a piece of the program. The
-seating itself does not depend on a piece.
+holds one person and shows their name and their part (voice) in a piece of the program. Every
+piece uses the project's seating plan, unless it was given a seating plan of its own.
 
 ## Business Rules
 
-- Every project has at most one seating plan.
+- Every project has at most one project seating plan, and every piece of its program at most one
+  seating plan of its own (since orchestra-seating 0.22). Giving a piece its own is a conscious
+  decision: it starts as a copy of the project seating plan and is then arranged separately;
+  switching back deletes it. A piece's own seating plan is marked as such for everyone.
 - Seated are the accepted participants who are active and have an orchestra role. Who plays is
   decided by the participation in orchestra-projects, not by the seating (since orchestra-seating
   0.20; before, conductors were never seated and a switch per project left organizers out).
@@ -671,14 +674,16 @@ seating itself does not depend on a piece.
 - A person can be put between two people of a row; the others move towards the nearest empty seat
   of the row, and a full row gets a new column.
 - Everyone who sees the seating can step through the pieces of the program; only the voices
-  change (first shown: the first piece).
+  change, and the seats where a piece has its own seating plan (first shown: the first piece).
 - Conductors and organizers can change a person's voice in the seating; this changes the person's
   assignment in the project, with the rules of assignments.
 - Conductors and organizers arrange the seating; members see it once it has been arranged.
 - The seating of completed projects cannot be changed.
 - The seating of another project can be taken over (except completed projects that ended more
-  than a year ago): the people in both projects keep their places relative to each other and get
-  their voices from it in the pieces both programs share; everyone else is not seated.
+  than a year ago) into the shown seating plan: the people in both projects keep their places
+  relative to each other and get their voices from it in the pieces both programs share (into a
+  piece's own seating plan: from the other project's plan of that piece, if any, and only in that
+  piece); everyone else is not seated.
 - People who no longer take part (declined, inactive, deleted) leave the seating.
 
 ---

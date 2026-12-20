@@ -41,8 +41,8 @@
 | Email log (sender, subject, groups, counts) | orchestra-email | table `orchestra_core_email_log` (name kept from orchestra-core) |
 | Emails waiting to be sent | orchestra-email | table `orchestra_core_email_queue` (name kept from orchestra-core; automatic emails with a subject and body per recipient) |
 | Email attachments until sent | orchestra-email | table `orchestra_email_attachments`, files in a private directory |
-| Seating plans (grid, organizer switch) | orchestra-seating | table `orchestra_seating_plans` |
-| Seats | orchestra-seating | table `orchestra_seating_seats` |
+| Seating plans (grid; per project, and per piece with a seating of its own) | orchestra-seating | table `orchestra_seating_plans` |
+| Seats (per seating plan) | orchestra-seating | table `orchestra_seating_seats` |
 | Whether a user turned the seasonal decorations off | orchestra-decorations | user meta `orchestra_decorations_hidden` |
 | Seasons turned off for the whole site | orchestra-decorations | option `orchestra_decorations_disabled` |
 

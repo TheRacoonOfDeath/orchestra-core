@@ -175,8 +175,8 @@ The plugin is optional: the domain plugins register their groups only when it ru
 
 Responsibilities:
 
-- the seating plan of each project: a grid of seats, who sits where, and whether organizers are
-  seated; the voices of every piece of the program can be shown on it
+- the seating plan of each project: a grid of seats and who sits where; the voices of every piece
+  of the program can be shown on it, and a piece can get a seating plan of its own (since 0.22)
 
 It adds a "Seating" tab to the project page with the tab filters of orchestra-projects 0.14
 (`orchestra_projects_tabs`, `orchestra_projects_tab_content`), and reads participation, program

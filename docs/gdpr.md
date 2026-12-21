@@ -232,8 +232,8 @@ profile values as sensitive:
   (a 2FA plugin; WordPress has none built in).
 - On nginx, deny the private directories or define `ORCHESTRA_LIBRARY_STORAGE_DIR` and
   `ORCHESTRA_EMAIL_STORAGE_DIR` outside the web root; check **Tools → Site Health**.
-- A working WP-Cron (or a server cron): it sends emails and purges the log. Without it, the log is
-  purged when an administrator opens wp-admin.
+- WP-Cron must not be disabled (it is on by default and runs when the site is visited): it sends
+  emails and purges the log. Without it, the log is purged when an administrator opens wp-admin.
 - A brute-force protection for logins (e.g. a security plugin limiting login attempts); the
   plugins have none of their own.
 - Page caches must not cache logged-in users ([architecture.md](architecture.md#orchestra-pages)).
